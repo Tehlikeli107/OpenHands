@@ -57,7 +57,29 @@ that OpenHands is ready to run on your system:
 make build
 ```
 
-### 3. Configuring the Language Model
+### 3. Installing Optional Integrations
+
+OpenHands supports a number of optional integrations with third-party services. These are not installed by default, to keep the installation lightweight.
+
+You can install these integrations using `poetry`'s "extras" feature. For example, to install the integrations for AWS and Redis, you would run:
+
+```bash
+poetry install --extras "aws redis"
+```
+
+The available integrations are:
+- `redis`: For using Redis as a message broker or for caching.
+- `minio`: For using Minio as an object store.
+- `daytona`: For integration with the Daytona development environment.
+- `stripe`: For payment processing.
+- `gcp`: For Google Cloud Platform integrations.
+- `anthropic`: For using Anthropic models.
+- `aws`: For Amazon Web Services integrations.
+- `kubernetes`: For deploying or managing workloads on Kubernetes.
+
+You can install multiple integrations by separating them with spaces.
+
+### 4. Configuring the Language Model
 
 OpenHands supports a diverse array of Language Models (LMs) through the powerful [litellm](https://docs.litellm.ai) library.
 

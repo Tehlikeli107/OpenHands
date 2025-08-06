@@ -58,10 +58,12 @@
     "dev:mock": "npm run make-i18n && cross-env VITE_MOCK_API=true VITE_MOCK_SAAS=false react-router dev",
     "dev:mock:saas": "npm run make-i18n && cross-env VITE_MOCK_API=true VITE_MOCK_SAAS=true react-router dev",
     "build": "npm run make-i18n && react-router build",
+    "analyze": "cross-env ANALYZE=true npm run build",
     "start": "npx sirv-cli build/ --single",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:coverage": "npm run make-i18n && vitest run --coverage",
+    "audit": "npm audit --audit-level=high",
     "dev_wsl": "VITE_WATCH_USE_POLLING=true vite",
     "preview": "vite preview",
     "make-i18n": "node scripts/make-i18n-translations.cjs",
@@ -123,7 +125,8 @@
     "typescript": "^5.8.3",
     "vite-plugin-svgr": "^4.2.0",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^3.0.2"
+    "vitest": "^3.0.2",
+    "rollup-plugin-visualizer": "^5.12.0"
   },
   "packageManager": "npm@10.5.0",
   "volta": {

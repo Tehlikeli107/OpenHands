@@ -6,6 +6,7 @@ import svgr from "vite-plugin-svgr";
 import { reactRouter } from "@react-router/dev/vite";
 import { configDefaults } from "vitest/config";
 import tailwindcss from "@tailwindcss/vite";
+import { visualizer } from "rollup-plugin-visualizer";
 
 export default defineConfig(({ mode }) => {
   const {
@@ -30,6 +31,11 @@ export default defineConfig(({ mode }) => {
       viteTsconfigPaths(),
       svgr(),
       tailwindcss(),
+      process.env.ANALYZE &&
+        visualizer({
+          open: true,
+          filename: "dist/stats.html",
+        }),
     ],
     server: {
       port: FE_PORT,

@@ -200,6 +200,18 @@ lint:
 	@$(MAKE) -s lint-frontend
 	@$(MAKE) -s lint-backend
 
+audit-backend:
+	@echo "$(YELLOW)Running audit for backend...$(RESET)"
+	@poetry run pip-audit
+
+audit-frontend:
+	@echo "$(YELLOW)Running audit for frontend...$(RESET)"
+	@cd frontend && npm run audit
+
+audit:
+	@$(MAKE) -s audit-frontend
+	@$(MAKE) -s audit-backend
+
 kind:
 	@echo "$(YELLOW)Checking if kind is installed...$(RESET)"
 	@if ! command -v kind > /dev/null; then \

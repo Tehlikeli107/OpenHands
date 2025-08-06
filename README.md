@@ -101,6 +101,7 @@ or run it on tagged issues with [a github action](https://docs.all-hands.dev/usa
 Visit [Running OpenHands](https://docs.all-hands.dev/usage/installation) for more information and setup instructions.
 
 If you want to modify the OpenHands source code, check out [Development.md](https://github.com/All-Hands-AI/OpenHands/blob/main/Development.md).
+This guide also includes instructions for installing optional dependencies for third-party integrations.
 
 Having issues? The [Troubleshooting Guide](https://docs.all-hands.dev/usage/troubleshooting) can help.
 

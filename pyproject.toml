@@ -4,14 +4,21 @@ requires = [
   "poetry-core",
 ]
 
-[tool.poetry]
+[project]
 name = "openhands-ai"
 version = "0.45.0"
 description = "OpenHands: Code Less, Make More"
-authors = [ "OpenHands" ]
-license = "MIT"
+authors = [
+    { name = "OpenHands", email = "contact@allhands.ai" }
+]
+license = { text = "MIT" }
 readme = "README.md"
-repository = "https://github.com/All-Hands-AI/OpenHands"
+
+[project.urls]
+Homepage = "https://github.com/All-Hands-AI/OpenHands"
+Repository = "https://github.com/All-Hands-AI/OpenHands"
+
+[tool.poetry]
 packages = [
   { include = "openhands/**/*" },
   { include = "pyproject.toml", to = "openhands" },
@@ -77,16 +84,15 @@ pylatexenc = "*"
 python-docx = "*"
 bashlex = "^0.18"
 
-# TODO: These are integrations that should probably be optional
-redis = ">=5.2,<7.0"
-minio = "^7.2.8"
-daytona = "0.21.1"
-stripe = ">=11.5,<13.0"
-google-cloud-aiplatform = "*"
-anthropic = { extras = [ "vertex" ], version = "*" }
-boto3 = "*"
-kubernetes = "^33.1.0"
-pyyaml = "^6.0.2"
+[project.optional-dependencies]
+redis = [ "redis>=5.2,<7.0" ]
+minio = [ "minio>=7.2.8" ]
+daytona = [ "daytona==0.21.1" ]
+stripe = [ "stripe>=11.5,<13.0" ]
+gcp = [ "google-cloud-aiplatform" ]
+anthropic = [ "anthropic[vertex]" ]
+aws = [ "boto3" ]
+kubernetes = [ "kubernetes>=33.1.0", "pyyaml>=6.0.2" ]
 
 [tool.poetry.group.dev]
 optional = true
@@ -98,6 +104,7 @@ pre-commit = "4.2.0"
 build = "*"
 types-setuptools = "*"
 pytest = "^8.4.0"
+pip-audit = "^2.7.3"
 
 [tool.poetry.group.test]
 optional = true

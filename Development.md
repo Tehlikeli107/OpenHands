@@ -176,7 +176,20 @@ poetry run pytest ./tests/unit/test_*.py
 1. Add your dependency in `pyproject.toml` or use `poetry add xxx`.
 2. Update the poetry.lock file via `poetry lock --no-update`.
 
-### 9. Use existing Docker image
+### 10. Dependency Groups
+
+The project's Python dependencies are organized into several groups in `pyproject.toml`. Here's an overview of each group:
+
+-   **`[tool.poetry.group.dev.dependencies]`**: Contains dependencies that are only needed for development, such as linters (`ruff`), type checkers (`mypy`), and pre-commit hooks.
+-   **`[tool.poetry.group.test.dependencies]`**: Contains dependencies required for running the test suite, such as `pytest` and its plugins.
+-   **`[tool.poetry.group.runtime.dependencies]`**: Contains dependencies needed for the runtime environment, especially for running Jupyter notebooks and other interactive tools.
+-   **`[tool.poetry.group.evaluation.dependencies]`**: Contains dependencies for running the evaluation benchmarks and scripts.
+-   **`[tool.poetry.group.testgeneval.dependencies]`**: A specialized group for test generation and evaluation tasks.
+
+You can install a specific group of dependencies using the `--with` flag with `poetry install`. For example, to install only the development dependencies, you would run:
+`poetry install --with dev`
+
+### 11. Use existing Docker image
 
 To reduce build time (e.g., if no changes were made to the client-runtime component), you can use an existing Docker
 container image by setting the SANDBOX_RUNTIME_CONTAINER_IMAGE environment variable to the desired Docker image.

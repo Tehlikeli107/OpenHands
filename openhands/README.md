@@ -3,7 +3,7 @@
 This directory contains the core components of OpenHands.
 
 This diagram provides an overview of the roles of each component and how they communicate and collaborate.
-![OpenHands System Architecture Diagram (July 4, 2024)](../docs/static/img/system_architecture_overview.png)
+![OpenHands System Architecture Diagram (July 4, 2024)](https://raw.githubusercontent.com/All-Hands-AI/OpenHands/main/docs/static/img/system_architecture_overview.png)
 
 ## Classes
 
